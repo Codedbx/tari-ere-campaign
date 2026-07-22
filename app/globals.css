@@ -1,0 +1,71 @@
+@import "tailwindcss";
+
+/*
+  Brand tokens — single source of truth is docs/07-design-system.md.
+  Change values there first, then here.
+*/
+@theme {
+  --color-ink: #0a2e23; /* Ink Green — our black */
+  --color-delta: #0f5132; /* Delta Green — primary */
+  --color-mist: #dcefe3; /* Mist Green — tints/washes */
+  --color-gold: #d4a03c; /* Gele Gold — accent/CTA */
+  --color-gold-deep: #c08f2f; /* hover state for gold */
+  --color-gold-pale: #e9c97f; /* gold on dark green */
+  --color-cream: #f7f3e9; /* River Cream — page canvas */
+  --color-sky: #33a9dc; /* APC Sky — party context ONLY */
+  --color-alert: #b3372b; /* Urgency Red — deadlines ONLY */
+
+  --shadow-card: 0 2px 16px rgb(10 46 35 / 0.1);
+}
+
+@theme inline {
+  --font-display: var(--font-fraunces);
+  --font-sans: var(--font-instrument);
+}
+
+body {
+  @apply bg-cream font-sans text-ink antialiased;
+}
+
+::selection {
+  background: var(--color-gold-pale);
+  color: var(--color-ink);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-delta);
+  outline-offset: 2px;
+}
+
+/* Poster-print halftone textures (docs/04 motif #3) */
+.halftone-light {
+  background-image: radial-gradient(
+    circle,
+    rgb(247 243 233 / 0.14) 1px,
+    transparent 1.45px
+  );
+  background-size: 9px 9px;
+}
+.halftone-dark {
+  background-image: radial-gradient(
+    circle,
+    rgb(10 46 35 / 0.1) 1px,
+    transparent 1.45px
+  );
+  background-size: 9px 9px;
+}
+
+/* Eyebrow labels — poster-style section markers */
+.eyebrow {
+  @apply text-[0.8125rem] font-semibold uppercase tracking-[0.09em];
+}
+
+/* Reduce non-essential motion for users who ask for it */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}

@@ -1,0 +1,28 @@
+# dependencies
+/node_modules
+
+# next.js
+/.next/
+/out/
+next-env.d.ts
+
+# misc
+.DS_Store
+*.log
+*.tsbuildinfo
+
+# env
+.env
+.env.*
+
+# local reference material (not part of the site)
+/WhatsApp Image*.jpeg
+/crawl.md
+
+# internal campaign docs (strategy/brand/PR — not for the public repo)
+/docs/
+
+# Claude Code session/config data
+/.claude/
+CLAUDE.md
+.claude.json
